@@ -12,6 +12,8 @@ def excuse():
         raise ValueError("Santa has no excuse ready")
     if len(line) > MAX_LEN:
         raise ValueError(f"excuse is {len(line)} chars; limit {MAX_LEN}")
+    if "\n" in line:
+        raise ValueError("the excuse must fit on one line")
     return line
 
 
@@ -20,6 +22,8 @@ def save(line):
     folder.mkdir(parents=True, exist_ok=True)
     path = folder / "entry.txt"
     path.write_text(line + "\n", encoding="utf-8")
+    if path.read_text(encoding="utf-8").strip() != line:
+        raise RuntimeError("delivered excuse differs from the source")
     return path
 
 
